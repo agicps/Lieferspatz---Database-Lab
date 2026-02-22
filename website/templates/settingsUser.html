@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %} Profil {% endblock %}
+
+{% block content %} 
+<br>
+<form method = "POST">
+    <h3 align = "center"> Profil bearbeiten </h3>
+    <div class = "form-group">
+        <label for = "vorname"> Vorname* </label>
+        <input type="hidden" name="id" value="{{user.uid}}">
+        <input 
+            type = "text" 
+            class = "form-control" 
+            id = "vorname" 
+            name = "vorname" 
+            value = "{{user.vorname}}"
+            disabled
+            />
+    </div>
+    <div class = "form-group">
+        <label for = "nachname"> Nachname* </label>
+        <input 
+            type = "text" 
+            class = "form-control" 
+            id = "nachname" 
+            name = "nachname" 
+            value = "{{user.nachname}}"
+            disabled/>
+    </div>
+    <div class = "form-group">
+        <label for = "adresse"> Adresse* </label>
+        <div class="input-group">
+            <input type="text" class="form-control" id = "straße" name = "straße" value = "{{user.straße}}" placeholder = "Straße eingeben" required="1">
+            <input type="text" class="form-control" id = "hausnummer" name = "hausnummer" value = "{{user.hausnummer}}" placeholder = "Hausnummer eingeben" required="1">
+          </div>
+    </div>
+    <div class = "form-group">
+        <label for = "plz"> Postleitzahl* </label>
+        <input 
+            type = "number" 
+            class = "form-control" 
+            id = "plz" 
+            name = "plz" 
+            value = "{{user.plz}}"
+            placeholder = "Postleitzahl eingeben"
+            required="1"/>
+    </div>
+    <div class = "form-group">
+        <label for = "email"> Email Adresse* </label>
+        <input 
+            type = "email" 
+            class = "form-control" 
+            id = "email" 
+            name = "email" 
+            value = "{{user.email}}"
+            disabled/>
+    </div>
+    <div class = "form-group">
+        <label for = "password"> Passwort* </label>
+        <input 
+            type = "password" 
+            class = "form-control" 
+            id = "passwort" 
+            name = "passwort" 
+            value = "{{user.passwort}}"
+            disabled/>
+    </div>
+    <br />
+    <button type ="submit" class = "btn btn-primary"> Bearbeiten </button>
+</form>
+<br>
+{% endblock %}
+

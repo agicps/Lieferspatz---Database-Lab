@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %} Home {% endblock %}
+
+{% block content %} 
+
+<head>
+    <style>
+        .jumbotron {
+            background-image: url("https://static.vecteezy.com/system/resources/previews/004/930/845/non_2x/food-outline-icon-on-blue-background-breakfast-background-seamless-pattern-for-printing-wallpaper-decoration-illustration-free-vector.jpg");
+            width: 100%;
+            height: 100%;
+        }  
+    
+        .btn-primary {
+            /* Add other styles for your button here */
+            transition: background-color 0.3s; /* Smooth transition for hover effect */
+        }
+
+        /* Adding the gradient on hover */
+        .btn-primary:hover {
+            background: linear-gradient(
+                45deg, 
+                hsla(168, 85%, 52%, 0.5), 
+                hsla(263, 88%, 45%, 0.5) 100%
+            );
+        }
+
+    </style> 
+</head>
+
+<body>
+
+    <br>
+
+<div class="container text-center">
+    <div class="jumbotron">
+        <h1>Willkommen bei Lieferspatz</h1>
+        <p>Bestellen Sie Ihr Lieblingsessen bequem von zu Hause aus.</p>
+    </div>
+</div>
+
+<section id="menu" class="container" >
+    <h2>Restaurants in Ihrer Nähe</h2>
+    <br>
+
+
+    {%if not restaurantsRadiusOffen %}
+
+    <br>
+    <div style="border: 5px solid rgb(226, 240, 252)">
+        <br>
+    <h5 align="center">Es existieren keine Restaurants in Ihrer Nähe, die gerade geöffnet haben!</h5>
+        <br>
+    </div>
+    <br>
+
+    {% else %}
+
+    <!-- Hier kannst du die verschiedenen Menüpunkte einfügen -->
+    <div class="row">
+        <div class="col-md-4">
+
+                {% for restaurantRadiusOffen in restaurantsRadiusOffen %}
+                <div class="card" margin-bottom: 500px;>
+                    {% if restaurantRadiusOffen.image_id %}
+                    <img src={{url_for('views.get_image', id=restaurantRadiusOffen.image_id)}}  class="card-img-top" height="200" style="object-fit:cover">
+                    {% else %}
+                    <img src='https://www.schild.de/wp-content/uploads/2016/08/nopic.jpg'  class="card-img-top" height="200" style="object-fit:cover">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-restaurantname">{{ restaurantRadiusOffen.restaurantName }}</h5>
+                        <h6 class="card-beschreibung">{{restaurantRadiusOffen.beschreibung}}</h6>
+                        <br>
+                        <p class="card-öffnungszeit">{{restaurantRadiusOffen.start1.strftime('%H:%M')}} - {{'00:00' if restaurantRadiusOffen.flag1 else restaurantRadiusOffen.ende1.strftime('%H:%M')}}</p>
+                        {% if restaurantRadiusOffen.start2 %}
+                        <p class="card-öffnungszeit">{{restaurantRadiusOffen.start2.strftime('%H:%M')}} - {{'00:00' if restaurantRadiusOffen.flag2 else restaurantRadiusOffen.ende2.strftime('%H:%M')}}</p>
+                        {% endif %}
+                        
+                        <form action="{{url_for('views.bestellSeite')}}" method="post">
+                            <input type="hidden" name="uid" value="{{restaurantRadiusOffen.uid}}">
+                            <button type="submit" class="btn btn-primary">Bestellen</button>
+                        </form>
+
+                    </div>
+                </div>
+                 <br>
+                {% endfor %}
+        </div>
+        <!-- Weitere Gerichte hier einfügen -->
+    </div>
+    {% endif %}
+</section>
+</body>
+
+
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+{% endblock %}
+
+<!-- 
+<div class="content">
+        {% for restaurant in restaurants %}
+            <div class="restaurants">
+                <p><b>{{ restaurant.id }}</b></p>
+                <b>
+                    <p class="restaurantName">{{ restaurant.restaurantName }}</p>
+                </b>
+                <p>{{ restaurant.plz }}</p>
+                <p>{{ restaurant.hausnummer }} years old.</p>
+            </div>
+        {% endfor %}
+    </div>
+-->

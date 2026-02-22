@@ -1,0 +1,177 @@
+{% extends "baseRestaurant.html" %}
+{% block title %} Profileinstellungen {% endblock %}
+
+{% block content %} 
+<head>
+    <style>
+        .image-and-category-container {
+          width: 100%; /* Make the image container full width */
+          position: relative; /* For positioning the overlay text */
+          overflow: hidden; /* Hide overflow to control the vertical size */
+      }
+  
+      .image-wrapper {
+          width: 100%;
+          height: 200px; /* Adjust this value to your preferred height */
+          overflow: hidden; /* Ensure the image does not exceed this container */
+      }
+  
+      .image-wrapper img {
+          width: 100%;
+          height: auto; /* Maintain aspect ratio */
+          display: block; /* Ensures no extra space below the image */
+      }
+  
+      .overlay-text {
+          position: absolute;
+          top: 50%; /* Center vertically */
+          left: 50%; /* Center horizontally */
+          transform: translate(-50%, -50%); /* Adjust the positioning to truly center it */
+          color: white; /* Choose text color that stands out */
+          /* Add more styling as needed */
+          margin: 0; /* Remove default margins from h1 */
+      }
+
+      input[type='file'] {
+        color: rgba(0, 0, 0, 0)
+      }
+   
+      </style> 
+
+      <script>
+        function updateFileLabelText() {
+            const fileInput = document.getElementById('bild');
+            const labelText = document.getElementById('fileLabelText');
+
+            if (fileInput.files.length > 0) {
+                labelText.textContent = `Ausgewählte Datei: ${fileInput.files[0].name}`;
+            } else {
+                labelText.textContent = 'Keine Datei ausgewählt';
+            }
+        }
+    </script>
+
+</head>
+
+<body>
+    
+    {% if restaurant.image_id %} <!-- Check if the restaurant has an image -->
+        <br>
+            <div class="image-and-category-container">
+                <div class="image-wrapper">
+                    <img src={{url_for('views.get_image', id=restaurant.image_id)}}>        
+                </div>
+                <h1 class="overlay-text">
+                    {{restaurant.restaurantName}}
+                </h1>
+            </div>
+            <br>
+    {% endif %}
+
+<br>
+<h1 align = center> Einstellungen</h1>
+<br><br>
+
+<div class="text-center">
+  <div class="btn-group" aria-label="Basic outlined example">
+    <a href="/settingsRestaurant" class="btn btn-outline-primary active" aria-current="page">Daten</a>
+    <a href="/deliveryRadius" class="btn btn-outline-primary" aria-current="page">Lieferradius</a>
+    <a href="/openingHours" class="btn btn-outline-primary">Öffnungszeiten</a>
+    <a href="/items" class="btn btn-outline-primary">Menü</a>
+  </div>
+</div>
+
+<br>
+
+<form method = "POST" enctype="multipart/form-data">
+    <div class = "form-group">
+        <label for = "restaurantName"> Name des Restaurants* </label>
+        <input type="hidden" name="id" value="{{restaurant.uid}}">
+        <input 
+            type = "text" 
+            class = "form-control" 
+            id = "restaurantName" 
+            name = "restaurantName" 
+            value="{{restaurant.restaurantName}}"
+            disabled/>
+    </div>
+    <div class = "form-group">
+        <label for = "beschreibung"> Beschreibung* </label>
+        <input 
+            type = "text" 
+            class = "form-control" 
+            id = "beschreibung" 
+            name = "beschreibung" 
+            value="{{restaurant.beschreibung}}"
+            placeholder = "Beschreibung eingeben"
+            required="1"/>
+    </div>
+    <div class = "form-group">
+        <label for = "adresse"> Adresse* </label>
+        <div class="input-group">
+            <input type="text" class="form-control" id = "straße" name = "straße" value="{{restaurant.straße}}" placeholder = "Straße eingeben" required="1">
+            <input type="text" class="form-control" id = "hausnummer" name = "hausnummer" value = "{{restaurant.hausnummer}}" placeholder = "Hausnummer eingeben" required="1" >
+          </div>
+    </div>
+    <div class = "form-group">
+        <label for = "plz"> Postleitzahl* </label>
+        <input 
+            type = "number" 
+            class = "form-control" 
+            id = "plz" 
+            name = "plz" 
+            value = "{{restaurant.plz}}" 
+            placeholder = "Postleitzahl eingeben"
+            required="1"/>
+    </div>
+    <div class = "form-group">
+        <label for = "email"> Email Adresse* </label>
+        <input 
+            type = "email" 
+            class = "form-control" 
+            id = "email" 
+            name = "email" 
+            value = "{{restaurant.email}}"
+            disabled/>
+    </div>
+    <div class = "form-group">
+        <label for = "password"> Passwort* </label>
+        <input 
+            type = "password" 
+            class = "form-control" 
+            id = "passwort" 
+            name = "passwort" 
+            value = "{{restaurant.passwort}}"
+            disabled/>
+    </div>
+    <div class="form-group">
+        <label for="bild"> Bild </label>
+        <input 
+            type="file" 
+            class="form-control" 
+            id="bild" 
+            name="bild" 
+            onchange="updateFileLabelText()" />
+    </div>
+
+    <div class="form-group">
+    
+        {% if restaurant.image_id %}
+        <span id="fileLabelText" style="padding-right: 40px">Ausgewählte Datei: {{restaurantImage.name}}</span>
+        {% else %}
+        <span id="fileLabelText" style="padding-right: 40px">Keine Datei ausgewählt</span>
+        {% endif %}
+
+        <a href="{{ url_for('views.deleteRestaurantImage') }}" class="btn btn-danger btn-xs" onclick="return confirm('Sind Sie sicher, dass Sie das Bild löschen wollen?')">Bild Löschen</a>
+
+    </div>
+
+    <br />
+    <button type ="submit" class = "btn btn-primary"> Bearbeiten </button>
+</form>
+<br>
+
+</body>
+    
+    
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "baseRestaurant.html" %}
+{% block title %} Register {% endblock %}
+
+{% block content %} 
+<form method = "POST" enctype="multipart/form-data">
+    <h3 align = "center"> Registrieren</h3>
+    <div class = "form-group">
+        <label for = "restaurantName"> Name des Restaurants* </label>
+        <input 
+            type = "text" 
+            class = "form-control" 
+            id = "restaurantName" 
+            name = "restaurantName" 
+            placeholder="Name des Restaurants eingeben"
+            value="{{ form_data.restaurantName }}" 
+            required
+            />
+    </div>
+    <div class = "form-group">
+        <label for = "beschreibung"> Beschreibung* </label>
+        <input 
+            type = "text" 
+            class = "form-control" 
+            id = "beschreibung" 
+            name = "beschreibung" 
+            placeholder="Beschreibung des Restaurants eingeben"
+            value="{{ form_data.beschreibung }}" 
+            required
+            />
+    </div>
+    <div class = "form-group">
+        <label for = "adresse"> Adresse* </label>
+        <div class="input-group">
+            <input type="text" class="form-control" id = "straße" name = "straße" placeholder = "Straße eingeben" value="{{ form_data.straße }}" required>
+            <input type="text" class="form-control" id = "hausnummer" name = "hausnummer" placeholder = "Hausnummer eingeben" value="{{form_data.hausnummer}}" required >
+          </div>
+    </div>
+    <div class = "form-group">
+        <label for = "plz"> Postleitzahl* </label>
+        <input 
+            type = "number" 
+            class = "form-control" 
+            id = "plz" 
+            name = "plz" 
+            placeholder="Postleitzahl eingeben"
+            value="{{ form_data.plz }}" 
+            required
+            />
+    </div>
+    <div class = "form-group">
+        <label for = "email"> Email Adresse* </label>
+        <input 
+            type = "email" 
+            class = "form-control" 
+            id = "email" 
+            name = "email" 
+            placeholder="Email eingeben"
+            value="{{ form_data.email }}" 
+            required
+            />
+    </div>
+    <div class = "form-group">
+        <label for = "password"> Passwort* </label>
+        <input 
+            type = "password" 
+            class = "form-control" 
+            id = "passwort" 
+            name = "passwort" 
+            placeholder="Passwort eingeben"
+            value="{{ form_data.passwort }}" 
+            required
+            />
+    </div>
+    <div class = "form-group">
+        <label for = "bild"> Bild </label>
+        <input 
+            type = "file" 
+            class = "form-control" 
+            id = "bild" 
+            name = "bild" 
+            placeholder="URL Ihres Bildes hinzufügen"
+            value="{{ form_data.bild }}" 
+            />
+    </div>
+
+    <br />
+    <button type ="submit" class = "btn btn-primary"> Registrieren </button>
+</form>
+<br>
+{% endblock %}

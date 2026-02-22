@@ -1,0 +1,475 @@
+{% extends "baseRestaurant.html" %}
+{% block title %} Items {% endblock %}
+
+{% block content %} 
+
+<head>
+  <style>
+    .image-and-category-container {
+      width: 100%; /* Make the image container full width */
+      position: relative; /* For positioning the overlay text */
+      overflow: hidden; /* Hide overflow to control the vertical size */
+    }
+  
+    .image-wrapper {
+        width: 100%;
+        height: 200px; /* Adjust this value to your preferred height */
+        overflow: hidden; /* Ensure the image does not exceed this container */
+    }
+  
+    .image-wrapper img {
+        width: 100%;
+        height: auto; /* Maintain aspect ratio */
+        display: block; /* Ensures no extra space below the image */
+    }
+  
+    .overlay-text {
+        position: absolute;
+        top: 50%; /* Center vertically */
+        left: 50%; /* Center horizontally */
+        transform: translate(-50%, -50%); /* Adjust the positioning to truly center it */
+        color: white; /* Choose text color that stands out */
+        /* Add more styling as needed */
+        margin: 0; /* Remove default margins from h1 */
+    }
+  
+    input[type='file'] {
+      color: rgba(0, 0, 0, 0)
+    }
+  
+  </style> 
+
+  <script>
+    function updateFileLabelText(itemId) {
+      const fileInput = document.getElementById('bild' + itemId);
+      const labelText = document.getElementById('fileLabelText' + itemId);
+
+      if (fileInput && fileInput.files.length > 0) {
+          labelText.textContent = `Ausgewählte Datei: ${fileInput.files[0].name}`;
+      } else {
+          labelText.textContent = 'Keine Datei ausgewählt';
+      }
+    }
+  </script>
+
+</head>
+
+
+
+
+
+<br>
+
+{% if restaurant.image_id %} <!-- Check if the restaurant has an image -->
+        <div class="image-and-category-container">
+            <div class="image-wrapper">
+                <img src="{{url_for('views.get_image', id=restaurant.image_id)}}" alt="Restaurant Image">
+            </div>
+            <h1 class="overlay-text">
+                {{restaurant.restaurantName}}
+            </h1>
+        </div>
+        <br>
+{% endif %}
+
+<br>
+<h1 align = center> Einstellungen</h1>
+<br><br>
+
+<div class="text-center">
+  <div class="btn-group" aria-label="Basic outlined example">
+    <a href="/settingsRestaurant" class="btn btn-outline-primary" aria-current="page">Daten</a>
+    <a href="/deliveryRadius" class="btn btn-outline-primary" aria-current="page">Lieferradius</a>
+    <a href="/openingHours" class="btn btn-outline-primary">Öffnungszeiten</a>
+    <a href="/items" class="btn btn-outline-primary active">Menü</a>
+  </div>
+</div>
+
+<br>
+
+<br><br>
+
+<div class="container">
+  <div class="row">
+    <div class="col md-12">
+
+      <div class="jumbotron p-3">
+        <h2>Kategorien <button type="button" class="btn btn-success float-right" data-toggle="modal" data-target="#mymodalK">Kategorie hinzufügen</button></h2>
+
+        
+
+        <table class="table table-hover table-light">
+
+          <tr>
+            <th>Kategorie</th>
+            <th class="float-right">Aktion</th>
+          </tr>
+
+          {% for row in kategorien %}
+
+          <tr>
+            <td>{{row.kategorie}}</td>
+            <td>
+              <!--<button type="button" class="btn btn-info float-right" data-toggle="modal" data-target="#mymodalKAbove">Kategorie über dieser Zeile hinzufügen</button>-->
+              <a href="/updateKategory/{{row.id}}" class="btn btn-warning float-right btn-xs" data-toggle="modal" data-target="#modaleditK{{row.id}}" style="margin-left: 10px">Bearbeiten</a>
+              <a href="/deleteKategory/{{row.id}}" class="btn btn-danger float-right btn-xs" onclick="return confirm('Sind Sie sicher, dass Sie die Kategorie löschen wollen?')">Löschen</a>
+            </td>
+          </tr>
+          
+          <div id="modaleditK{{row.id}}" class="modal fade" role="dialog">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+    
+                  <h4 class="modal-title">Kategorie ändern</h4>
+                </div>
+                <div class="modal-body">
+    
+                  <form action="{{url_for('views.updateKategory')}}" method="POST">
+    
+
+                    <div class="form-group">
+                      <label>Kategorie:</label>
+                      <input type="hidden" name="id" value="{{row.id}}">
+                      <input type="text" class="form-control" name="kategorie" value="{{row.kategorie}}">
+                  </div>
+
+
+                    <div class="form-group">
+    
+                      <button class="btn btn-primary" type="submit">Kategorie bearbeiten</button>
+    
+                    </div>
+    
+                  </form>
+                </div>
+    
+                <div class="modal-footer">
+    
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Schließen</button>
+    
+                </div>
+    
+              </div>
+            </div>
+          </div> 
+
+         <!-- <div id="mymodalKAbove" class="modal fade" role="dialog">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+    
+                  <h4 class="modal-title">Kategorie oberhalb hinzufügen</h4>
+                </div>
+                <div class="modal-body">
+    
+                  <form action="{{url_for('views.insertKategory')}}" method="POST">
+    
+                    <div class="form-group">
+        
+                      <label>Kategorie:</label>
+                      <input type="hidden" name="id" value="{{row.id}}">
+                      <input type="text" class="form-control" name="kategorie" required="1">
+                    
+                    </div>
+    
+    
+                    <div class="form-group">
+    
+                      <button class="btn btn-primary" type="submit">Kategorie hinzufügen</button>
+    
+                    </div>
+    
+                  </form>
+                </div>
+    
+                <div class="modal-footer">
+    
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Schließen</button>
+    
+                </div>
+    
+              </div>
+            </div>
+          </div> -->
+
+          {% endfor %}
+
+        </table>
+
+      </div>
+
+      <div id="mymodalK" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+
+              <h4 class="modal-title">Kategorie hinzufügen</h4>
+            </div>
+            <div class="modal-body">
+
+              <form action="{{url_for('views.insertKategory')}}" method="POST">
+
+                <div class="form-group">
+    
+                  <label>Kategorie:</label>
+                  <input type="text" class="form-control" name="kategorie" required="1">
+                
+                </div>
+
+
+                <div class="form-group">
+
+                  <button class="btn btn-primary" type="submit">Kategorie hinzufügen</button>
+
+                </div>
+
+              </form>
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Schließen</button>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<br> <br> 
+<h2 align = center> Fügen Sie zu Ihren Kategorien Items hinzu!</h2>
+<br>
+<div class="text-center">
+  <div class="btn-group" aria-label="Basic outlined example">
+    <a href="/items" class="btn btn-outline-primary active" aria-current="page">Alles</a>
+    {%for row in kategorien%}
+    <a href="/addItems/{{row.id}}" class="btn btn-outline-primary" aria-current="page">{{row.kategorie}}</a>
+    {% endfor %}
+  </div>
+</div>
+
+<br> <br>
+
+
+<div class="container">
+  <div class="row">
+    <div class="col md-12">
+
+      <div class="jumbotron p-3">
+        <h2>Übersicht aller Items</h2>
+
+        
+
+        <table class="table table-hover table-light">
+
+          <tr>
+            <th>Kategorie</th>
+            <th>Name</th>
+            <th>Beschreibung</th>
+            <th>Bild</th>
+            <th>Preis</th>
+            <th class="float-right">Aktion</th>
+          </tr>
+
+        {% for row in items %}
+
+          <tr>
+            {% if row.kategorie_kategorie %}
+              <td>{{row.kategorie_kategorie}}</td>
+            {% else %}
+            <td style="color:red">Kategorie existiert nicht mehr. Geben Sie eine neue Kategorie ein!</td>
+            {% endif %}
+            <td>{{row.name}}</td>
+            <td>{{row.beschreibung}}</td>
+            {% if row.image_id %}
+            <td> <img src={{url_for('views.get_image', id=row.image_id)}}  class="card-img-top" alt="Kein Bild für dieses Item hinterlegt." height="200" style="object-fit:cover"></td>
+            {% else %}
+            <td> <img src= 'https://www.schild.de/wp-content/uploads/2016/08/nopic.jpg'  class="card-img-top" alt="Kein Bild für dieses Item hinterlegt." height="200" style="object-fit:cover"></td>
+            {% endif%}
+            <td>{{row.preis}} €</td>
+            <td>
+              <a href="/updateItem/{{row.id}}" class="btn btn-warning float-right btn-xs" data-toggle="modal" data-target="#modaledit{{row.id}}" style="margin-bottom: 10px; margin-left:10px;" >Bearbeiten</a>
+              
+              <form action="{{ url_for('views.deleteItem_no_Kategorie') }}" method="POST">
+                <input type="hidden" name="i_id" value="{{ row.id }}">
+                <button type="submit" class="btn btn-danger float-right btn-xs" onclick="return confirm('Sind Sie sicher, dass Sie das Item löschen wollen?')">Löschen</button>
+            </form>
+            </td>
+          </tr>
+          
+          <div id="modaledit{{row.id}}" class="modal fade" role="dialog">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+    
+                  <h4 class="modal-title">Item ändern</h4>
+                </div>
+                <div class="modal-body">
+    
+                  <form action="{{url_for('views.updateItem')}}" method="POST" enctype="multipart/form-data">
+    
+                    <label>Kategorie:*</label>
+                    <div class="form-group">
+                      <input type="hidden" name="i_id" value="{{row.id}}">
+
+                      <select class="form-select" aria-label="kategorie" id="kategorie" name="kategorie">
+                        <option value="Kategorie">Kategorie</option>
+                        {% for kategorie in kategorien %}
+                        <option value = "{{ kategorie.kategorie }}" {% if row.kategorie_kategorie == kategorie.kategorie %}selected{% endif %}>{{kategorie.kategorie}}</option>
+                        {% endfor %}
+                      </select>
+                    </div>
+
+
+                    <div class="form-group">
+
+                      <label>Name:*</label>
+                      <input type="text" class="form-control" name="name" value="{{row.name}}" placeholder="Name" required="1">
+    
+                    </div>
+
+                    <div class="form-group">
+
+                      <label>Beschreibung:*</label>
+                      <input type="text" class="form-control" name="beschreibung" value="{{row.beschreibung}}" placeholder="Beschreibung" required="1">
+    
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="bild"> Bild </label>
+                        <input 
+                            type="file" 
+                            class="form-control" 
+                            id="bild{{row.id}}" 
+                            name="bild" 
+                            onchange="updateFileLabelText({{row.id}})" />
+                    </div>
+                
+                    <div class="form-group">
+                    
+                        {% if row.image_id %}
+                        <span id="fileLabelText{{row.id}}" style="padding-right: 40px">Ausgewählte Datei: {{row.image_name}}</span>
+                      
+                        {% else %}
+                        <span id="fileLabelText{{row.id}}" style="padding-right: 40px">Keine Datei ausgewählt</span>
+                        {% endif %}
+                
+                        <a href="{{ url_for('views.deleteItemImage', i_id=row.id) }}?returnTo=items" class="btn btn-danger btn-xs" onclick="return confirm('Sind Sie sicher, dass Sie das Bild löschen wollen?')">Bild Löschen</a>
+                
+                    </div>
+                    
+
+                    <div class="form-group">
+
+                      <label>Preis:*</label>
+                      <input type="number" min="0.00" max="10000.00" step="0.01" class="form-control" name="preis" value="{{row.preis}}" placeholder="Preis" required="1">
+    
+                    </div>
+
+                    <div class="form-group">
+    
+                      <button class="btn btn-primary" type="submit">Item bearbeiten</button>
+    
+                    </div>
+    
+                  </form>
+                </div>
+    
+                <div class="modal-footer">
+    
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Schließen</button>
+    
+                </div>
+    
+              </div>
+            </div>
+          </div> 
+
+          {% endfor %}
+
+        </table>
+
+      </div>
+
+      <div id="mymodal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+
+              <h4 class="modal-title">Item hinzufügen</h4>
+            </div>
+            <div class="modal-body">
+
+              <form action="{{url_for('views.insertItem')}}" method="POST">
+
+                <label>Kategorie:</label>
+                <div class="form-group">
+                  <select class="form-select" aria-label="Tag" id="kategorie" name="kategorie">
+                    <option selected value="Kategorie">Kategorie</option>
+                    {% for kategorie in kategorien %}
+                    <option value = "{{kategorie.kategorie}}" >{{kategorie.kategorie}}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <div class="form-group">
+
+                  <label>Name:</label>
+                  <input type="text" class="form-control" name="name" required="1" placeholder="Name">
+
+                </div>
+
+                <div class="form-group">
+
+                  <label>Beschreibung:</label>
+                  <input type="text" class="form-control" name="beschreibung" required="1" placeholder="Beschreibung">
+
+                </div>
+
+                <div class="form-group">
+
+                  <label>Bild:</label>
+                  <input type="file" class="form-control" name="bild" placeholder="URL Ihres Bildes">
+
+                </div>
+
+                <div class="form-group">
+
+                  <label>Preis:</label>
+                  <input type="number" min="0.00" max="10000.00" step="0.01" class="form-control" name="preis" required="1" placeholder="Preis">
+
+                </div>
+
+                <div class="form-group">
+
+                  <button class="btn btn-primary" type="submit">Item hinzufügen</button>
+
+                </div>
+
+              </form>
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Schließen</button>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}
+

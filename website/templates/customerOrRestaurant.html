@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %} Check {% endblock %}
+
+{% block content %} 
+
+<style>
+    #divmenu {
+        margin: 20px;
+        padding: 50px;
+        background-color: white;
+        width: 100%;
+        border: 3px solid rgb(226, 240, 252);
+    }
+</style>
+
+
+<br><br><br><br>
+
+
+<div id = "divmenu" align = "center">
+        <h2>Wollen Sie ein Kundenkonto oder einen Geschäftsaccount anlegen?</h2>
+        <!-- Hier kannst du die verschiedenen Menüpunkte einfügen -->
+        <br>
+        <a href="/registerCustomer" class="btn btn-primary">Kundenkonto</a>
+        <a href="/registerRestaurant" class="btn btn-primary">Geschäftsaccount</a>
+</div>
+
+
+
+<!--<section id="contact" class="container">
+    <h2>Kontakt</h2>
+    <p>Für Bestellungen und Anfragen können Sie uns wie folgt erreichen:</p>
+    <address>
+        <strong>Lieferdienst</strong><br>
+        Musterstraße 123, Musterstadt 12345<br>
+        Telefon: +49 123 456789<br>
+        E-Mail: info@lieferdienst.de
+    </address>
+</section> -->
+
+{% endblock %}

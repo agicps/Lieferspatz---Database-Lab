@@ -1,0 +1,441 @@
+{% extends "base.html" %}
+
+{% block title %} bestellSeite {% endblock %}
+
+{% block content %}
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>bestellSeite</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+        
+
+    <style>
+        
+        .new-parent-container {
+            width: 100%; /* Adjust if necessary */
+        }
+
+        .image-and-category-container {
+            width: 100%; /* Make the image container full width */
+            position: relative; /* For positioning the overlay text */
+            overflow: hidden; /* Hide overflow to control the vertical size */
+        }
+
+        .image-wrapper {
+            width: 100%;
+            height: 200px; /* Adjust this value to your preferred height */
+            overflow: hidden; /* Ensure the image does not exceed this container */
+        }
+
+        .beschreibung-wrapper {
+            width: 100%;
+            height: 50px; /* Adjust this value to your preferred height */
+            overflow: hidden; /* Ensure the image does not exceed this container */
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: auto; /* Maintain aspect ratio */
+            display: block; /* Ensures no extra space below the image */
+        }
+
+        .overlay-text {
+            position: absolute;
+            top: 50%; /* Center vertically */
+            left: 50%; /* Center horizontally */
+            transform: translate(-50%, -50%); /* Adjust the positioning to truly center it */
+            color: white; /* Choose text color that stands out */
+            /* Add more styling as needed */
+            margin: 0; /* Remove default margins from h1 */
+        }
+
+        .btn-group {
+            /* Your existing styles (do not set width to 100%) */
+            display: inline-flex; /* Or just 'flex' depending on your layout */
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%; /* Match the new parent container width */
+            /* Your existing styles */
+        }
+
+        .btn-primary {
+            background-color: blue;
+            color: white;
+        }
+
+        .btn-outline-primary {
+            background-color: white;
+            color: blue;
+        }
+
+        .cart-button {
+            position: relative;
+            padding: 10px;
+            width: 200px;
+            height: 60px;
+            border: 0;
+            border-radius: 10px;
+            background-color: #8b25ff;
+            outline: none;
+            cursor: pointer;
+            color: #fff;
+            transition: .3s ease-in-out;
+            overflow: hidden;
+        }
+
+        .cart-button:hover {
+            background-color: hsl(200, 86%, 61%);
+        }
+
+        /* Adding the overlay on hover */
+        .cart-button:hover::before {
+            content: ''; /* Required for pseudo-elements */
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                45deg, 
+                hsla(168, 79%, 62%, 0.5), 
+                hsla(263, 88%, 45%, 0.5) 100%
+            );
+            pointer-events: none; /* Allows clicks to pass through to the button */
+        }
+
+        .cart-button:active {
+            transform: scale(.9);
+        }
+
+
+
+        .cart-button .fa-shopping-cart {
+            position: absolute;
+            z-index: 2;
+            top: 50%;
+            left: -10%;
+            font-size: 2em;
+            transform: translate(-50%, -50%);
+        }
+
+        .cart-button .fa-box {
+            position: absolute;
+            z-index: 3;
+            top: -20%;
+            left: 52%;
+            font-size: 1.2em;
+            transform: translate(-50%, -50%);
+        }
+
+        .cart-button span {
+            position: absolute;
+            z-index: 3;
+            left: 50%;
+            top: 50%;
+            font-size: 1.2em;
+            color: #fff;
+            transform: translate(-50%, -50%);
+        }
+
+        .cart-button span.add-to-cart {
+            opacity: 1;
+        }
+
+        .cart-button span.added {
+            opacity: 0;
+        }
+
+        .cart-button.clicked .fa-shopping-cart {
+            animation: cart 1.5s ease-in-out forwards;
+        }
+
+        .cart-button.clicked .fa-box {
+            animation: box 1.5s ease-in-out forwards;
+        }
+
+        .cart-button.clicked span.add-to-cart {
+            animation: txt1 1.5s ease-in-out forwards;
+        }
+
+        .cart-button.clicked span.added {
+            animation: txt2 1.5s ease-in-out forwards;
+        }
+
+        @keyframes cart {
+            0% {
+                left: -10%;
+            }
+
+            40%,
+            60% {
+                left: 50%;
+            }
+
+            100% {
+                left: 110%;
+            }
+        }
+
+        @keyframes box {
+
+            0%,
+            40% {
+                top: -20%;
+            }
+
+            60% {
+                top: 40%;
+                left: 52%;
+            }
+
+            100% {
+                top: 40%;
+                left: 112%;
+            }
+        }
+
+        @keyframes txt1 {
+            0% {
+                opacity: 1;
+            }
+
+            20%,
+            100% {
+                opacity: 0;
+            }
+        }
+
+        @keyframes txt2 {
+
+            0%,
+            80% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .quantity-selector,
+        .cart-button {
+            width: 200px;
+            /* Adjust the width as needed */
+        }
+
+        
+
+    </style>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</head>
+
+<body>
+
+     <audio autoplay hidden>
+        <source src="{{ url_for('static', filename='Refreshing Elevator music.mp3') }}" type="audio/mpeg">    
+    </audio> 
+ 
+ <br>
+    <div class="new-parent-container">
+
+        {% if selected_restaurant.image_id %} <!-- Check if the restaurant has an image -->
+            <div class="image-and-category-container">
+                <div class="image-wrapper">
+                    <img src="{{url_for('views.get_image', id=selected_restaurant.image_id)}}" alt="Restaurant Image">
+                </div>
+                <h1 class="overlay-text">
+                    {{selected_restaurant.restaurantName}}
+                </h1>
+            </div>
+            <br>
+        {% else %}
+        <div class="image-and-category-container" style="background-color:rgb(226, 240, 252)">
+            <div class="image-wrapper">
+                <h1 class="overlay-text" style="color:black">
+                    {{selected_restaurant.restaurantName}}
+                </h1>
+            </div>
+        </div>
+        <br>
+        {% endif %}
+        <div class="image-and-category-container" style="background-color:rgb(226, 240, 252)">
+            <div class="beschreibung-wrapper" style="text-align:center">
+                <h5 class="overlay-text" style="color:black">
+                    {{selected_restaurant.beschreibung}}
+                </h5>
+            </div>
+        </div>
+        <br>
+
+
+            <h1 align="center"> Speisekarte </h1>
+            <br>
+
+        <form method="post" action="{{ url_for('views.bestellSeite')}}">
+            <input type="hidden" name="uid" value="{{selected_restaurant.uid}}">
+            
+            <div class="text-center">
+                <div class="btn-group" aria-label="Basic outlined example">
+                    <button type="submit" class="btn {% if sel_cat == 'Alles' %}btn-primary{% else %}btn-outline-primary{% endif %}" name="category" value="Alles">Alles</button>
+
+                    {% for kategorie in kategorien %}
+                    <button type="submit"
+                        class="btn {% if sel_cat == kategorie.kategorie %}btn-primary{% else %}btn-outline-primary{% endif %}"
+                        name="category" value="{{ kategorie.kategorie }}">
+                        {{ kategorie.kategorie }}
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+        </form>
+
+    </div>
+
+    <!-- Display items here -->
+    <div class="container" style="margin-top: 40px;">
+        <div class= "row">
+            <div class="col-md-12">
+                <div class="jumbotron p-3">
+
+                    <h2><b>{{sel_cat}}</b></h2>
+
+                    <table class="table table-hover table-light">
+                        <tr>
+                            <th>Name</th>
+                            <th>Beschreibung</th>
+                            <th>Bild</th>
+                            <th>Preis</th>
+                            <th>Aktion</th>
+                        </tr>
+
+                        {% for row in items %}
+                        <tr>
+                            <td>{{row.name}}</td>
+                            <td>{{row.beschreibung}}</td>
+                            {% if row.image_id %}
+                            <td> <img src={{url_for('views.get_image', id=row.image_id)}}  class="card-img-top" alt="Kein Bild für dieses Item hinterlegt." height="200" style="object-fit:cover"></td>
+                            {% else %}
+                            <td> <img src= 'https://www.schild.de/wp-content/uploads/2016/08/nopic.jpg'  class="card-img-top" alt="Kein Bild für dieses Item hinterlegt." height="200" style="object-fit:cover"></td>
+                            {% endif%}
+                            <td>
+                                <div class="price-container">
+                                    {{row.preis}} €
+                                </div>
+
+                            </td>
+
+                            <!-- button for adding to cart with quantity selector-->
+                            <td>
+                                <form id="add-to-cart-form-{{row.id}}" action="{{url_for('views.add_to_cart')}}" method = "POST">
+
+                                    <input type="hidden" name="c_uid" value="{{ user.uid }}">
+                                    <input type="hidden" name="r_uid" value="{{ row.restaurant_uid }}">
+                                    <input type="hidden" name="i_id" value="{{ row.id }}">
+                                    <input type="hidden" name="kategorie" value="{{ sel_cat }}">
+
+
+                                    <div class="input-group quantity-selector quantity-selector-sm">
+                                        <input type="number" id="inputQuantitySelectorSm" class="form-control"
+                                            aria-live="polite" data-bs-step="counter" name="quantity" title="quantity"
+                                            value="1" min="1" max="100" step="1" data-bs-round="0"
+                                            aria-label="Quantity selector">
+                                    </div>
+                                    
+                                    
+
+                                    
+
+                                    <button type="submit" class="cart-button" id="cart-button-{{ row.id }}" >
+                                        <span class="add-to-cart">Hinzufügen</span>
+                                        <i class="fas fa-shopping-cart"></i>
+                                        <i class="fas fa-box"></i>
+                                    </button>
+
+                                </form>
+                            </td>
+
+                        </tr>
+                        {% endfor %}
+
+                    </table>
+
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+
+    <script>
+        const cartButtons = document.querySelectorAll('.cart-button');
+
+        cartButtons.forEach(button => {
+            button.addEventListener('click', cartClick);
+        });
+
+        function cartClick() {
+            let button = this;
+            button.classList.add('clicked');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.cart-button').forEach(function(button) {
+                button.addEventListener('click', function(event) {
+                    event.preventDefault(); // Prevent the form from submitting immediately
+
+                    var itemID = this.id.split('-').pop(); // Extracts the item ID
+                    var form = document.getElementById('add-to-cart-form-' + itemID);
+
+                    this.classList.add('clicked'); // Trigger the animation
+
+                    setTimeout(function() {
+                        form.submit(); // Submit the form after the animation
+                    }, 1800); // Adjust the time to match the duration of your animation
+                });
+            });
+        });
+    </script>
+
+    <script>
+        // Initialize Bootstrap Spinbox component
+        var spinbox = new bootstrap.Spinbox(document.getElementById('inputQuantitySelectorSm'));
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous">
+        </script>
+</body>
+{% endblock %}
+
+
+{% block footer %}
+<section id="contact" class="container">
+    <br>
+    <h2>Kontakt</h2>
+    <p>Für Bestellungen und Anfragen können Sie uns wie folgt erreichen:</p>
+    <address>
+        <strong>Lieferdienst</strong><br>
+        {{selected_restaurant.straße}} {{selected_restaurant.hausnummer}}, {{selected_restaurant.plz}}<br>
+        Telefon: +49 123 456789<br>
+        E-Mail: {{selected_restaurant.email}}
+    </address>
+</section>
+
+<footer class="container-fluid text-center">
+    <p>&copy; 2024 Lieferspatz. Alle Rechte vorbehalten.</p>
+</footer>
+{% endblock %}
